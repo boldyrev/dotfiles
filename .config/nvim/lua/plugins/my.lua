@@ -16,6 +16,9 @@ return {
   },
   {
     "folke/snacks.nvim",
+    keys = {
+      { "<leader>dps", false },
+    },
     opts = {
       picker = {
         ---@class snacks.picker.sources.Config
@@ -75,5 +78,50 @@ return {
         },
       },
     },
+  },
+  {
+    "folke/which-key.nvim",
+    opts = function(_, opts)
+      opts.spec = vim.tbl_filter(function(item)
+        if type(item) ~= "table" then return true end
+        local key = item[1]
+        return not (
+          (key == "<leader>d" and (item.group == "debug" or item.group == "profiler"))
+          or (key == "<leader>dp" and item.group == "profiler")
+        )
+      end, opts.spec or {})
+    end,
+  },
+  {
+    "dlyongemallo/diffview.nvim",
+    version = "*",
+    cmd = "DiffviewOpen",
+    keys = {
+      {
+        "<leader>d",
+        function()
+          if next(require("diffview.lib").views) == nil then
+            vim.cmd("DiffviewOpen")
+          else
+            vim.cmd("DiffviewClose")
+          end
+        end,
+        desc = "Toggle Diffview",
+      },
+    },
+    config = function()
+      require("diffview").setup({
+        enhanced_diff_hl = true,
+        use_icons = true,
+        view = {
+          default = { layout = "diff2_horizontal" },
+          merge_tool = { layout = "diff3_horizontal" },
+        },
+        file_panel = {
+          listing_style = "tree",
+          win_config = { position = "left", width = 35 },
+        },
+      })
+    end,
   },
 }

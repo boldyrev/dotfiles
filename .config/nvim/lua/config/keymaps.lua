@@ -9,3 +9,9 @@ vim.api.nvim_set_keymap("v", "<leader>y", '"+y', { noremap = false })
 -- Add blank line
 vim.api.nvim_set_keymap("n", "<leader>k", ":pu! _<cr>:']+1<CR>", { noremap = false })
 vim.api.nvim_set_keymap("n", "<leader>j", ":pu _<cr>:'[-1<CR>", { noremap = false })
+
+-- Remove LazyVim profiler mappings to free up <leader>d prefix
+pcall(vim.keymap.del, "n", "<leader>dpp")
+pcall(vim.keymap.del, "n", "<leader>dph")
+pcall(vim.keymap.del, "n", "<leader>dps")
+
