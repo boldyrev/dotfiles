@@ -68,7 +68,7 @@ return {
     "neovim/nvim-lspconfig",
     opts = {
       servers = {
-        elixirLS = {
+        elixirls = {
           settings = {
             elixirLS = {
               dialyzerEnabled = true,
@@ -83,7 +83,9 @@ return {
     "folke/which-key.nvim",
     opts = function(_, opts)
       opts.spec = vim.tbl_filter(function(item)
-        if type(item) ~= "table" then return true end
+        if type(item) ~= "table" then
+          return true
+        end
         local key = item[1]
         return not (
           (key == "<leader>d" and (item.group == "debug" or item.group == "profiler"))
@@ -124,4 +126,7 @@ return {
       })
     end,
   },
+  { "tpope/vim-dadbod" },
+  { "kristijanhusak/vim-dadbod-completion" },
+  { "kristijanhusak/vim-dadbod-ui" },
 }
